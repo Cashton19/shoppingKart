@@ -1,0 +1,16 @@
+{
+  "name": "shopping-kart",
+  "version": "1.0.0",
+  "description": "Just a random project I whipped up to learn JavaScript Advanced Array Functions and Destructuring....",
+  "license": "ISC",
+  "author": "Cashton",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "vite": "^8.4.2"
+  }
+}
