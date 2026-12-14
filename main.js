@@ -1,9 +1,8 @@
 import { cart, products, productImages, addProduct, removeProduct } from "./cart.js";
+import { totalPrice } from "./calculate.js"
 
-document.getElementById("cart-count").innerText = cart.reduce(
-  (total, item) => total + item.quantity,
-  0,
-);
+
+
 
 let categoryFilter = document.getElementById("category-filter");
 let productsContainer = document.getElementById("products-container");
@@ -84,6 +83,14 @@ const cartContainer = document.getElementById("cart-container");
 
 function displayCart(cart) {
   cartContainer.innerHTML = "";
+  document.getElementById("cart-count").innerText = cart.reduce(
+  (total, item) => total + item.quantity,
+  0,
+);
+ document.getElementById("cart-items-count").innerText = cart.reduce(
+  (total, item) => total + item.quantity,
+  0,
+);
   cart.forEach((product) => {
     cartContainer.innerHTML += `
     <tr class="border-b hover:bg-gray-50">
@@ -116,7 +123,9 @@ productsContainer.addEventListener("click", (event) => {
   if (event.target.tagName !== "BUTTON") return;
   let clickedId = Number(event.target.dataset.id);
    addProduct(cart, clickedId, 1);
-    displayCart(cart);
+   displayCart(cart);
+   totalPrice(cart);
+
     
 });
   
@@ -127,6 +136,7 @@ cartContainer.addEventListener("click", (event) => {
   if (index !== -1) {
     removeProduct(cart, clickedId);
     displayCart(cart);
+    totalPrice(cart)
     
   }
 });
