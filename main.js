@@ -1,8 +1,11 @@
-import { cart, products, productImages, addProduct, removeProduct } from "./cart.js";
-import { totalPrice } from "./calculate.js"
-
-
-
+import {
+  cart,
+  products,
+  productImages,
+  addProduct,
+  removeProduct,
+} from "./cart.js";
+import { totalPrice } from "./calculate.js";
 
 let categoryFilter = document.getElementById("category-filter");
 let productsContainer = document.getElementById("products-container");
@@ -84,13 +87,13 @@ const cartContainer = document.getElementById("cart-container");
 function displayCart(cart) {
   cartContainer.innerHTML = "";
   document.getElementById("cart-count").innerText = cart.reduce(
-  (total, item) => total + item.quantity,
-  0,
-);
- document.getElementById("cart-items-count").innerText = cart.reduce(
-  (total, item) => total + item.quantity,
-  0,
-);
+    (total, item) => total + item.quantity,
+    0,
+  );
+  document.getElementById("cart-items-count").innerText = cart.reduce(
+    (total, item) => total + item.quantity,
+    0,
+  );
   cart.forEach((product) => {
     cartContainer.innerHTML += `
     <tr class="border-b hover:bg-gray-50">
@@ -119,16 +122,38 @@ function displayCart(cart) {
   });
 }
 
+const checkoutBtn = document.getElementById("checkout-btn");
+const invoiceContainer = document.getElementById("invoice-container");
+function generateInvoice(totalPrice, cart) {
+  let grandTotal = totalPrice(cart);
+  invoiceContainer.innerHTML = invoiceContainer.innerHTML = cart
+    .map(
+      (product) => `
+  <tr class="border-b">
+    <td class="py-4 font-medium">${product.name}</td>
+    <td class="py-4">${product.quantity}</td>
+    <td class="py-4">₹${product.price}</td>
+    <td class="py-4 font-semibold">
+      ₹${product.price * product.quantity}
+    </td>
+  </tr>
+`,
+    )
+    .join("");
+}
+
+checkoutBtn.addEventListener("click", (event) => {
+  generateInvoice(totalPrice, cart);
+});
+
 productsContainer.addEventListener("click", (event) => {
   if (event.target.tagName !== "BUTTON") return;
   let clickedId = Number(event.target.dataset.id);
-   addProduct(cart, clickedId, 1);
-   displayCart(cart);
-   totalPrice(cart);
-
-    
+  addProduct(cart, clickedId, 1);
+  displayCart(cart);
+  totalPrice(cart);
 });
-  
+
 cartContainer.addEventListener("click", (event) => {
   if (event.target.tagName !== "BUTTON") return;
   let clickedId = Number(event.target.dataset.id);
@@ -136,11 +161,9 @@ cartContainer.addEventListener("click", (event) => {
   if (index !== -1) {
     removeProduct(cart, clickedId);
     displayCart(cart);
-    totalPrice(cart)
-    
+    totalPrice(cart);
   }
 });
-
 
 displayCart(cart);
 console.log(cart);

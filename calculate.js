@@ -15,8 +15,7 @@ export function totalPrice(cart) {
       ? `- ₹${finalPrice * 0.1}`
       : 0;
   grandTotalContainer.innerText = `₹${grandTotal.toLocaleString()}`;
+  return grandTotal
 }
 
-const invoiceContainer = document.getElementById("invoice-container");
 
-function priceSummary(totalPrice, cart) {}
