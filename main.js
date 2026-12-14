@@ -142,6 +142,40 @@ function generateInvoice(totalPrice, cart) {
     .join("");
 }
 
+const cheapestProduct = document.getElementById("cheapest-product");
+const cheapestPrice = document.getElementById("cheapest-price");
+const expensiveProduct = document.getElementById("expensive-product");
+const expensivePrice = document.getElementById("expensive-price");
+const stockStatus = document.getElementById("stock-status");
+function productAnalytics(cart) {
+  if (cart.length === 0) {
+    cheapestPrice.innerText = "₹0";
+    cheapestProduct.innerText = "--";
+    expensivePrice.innerText = "₹0";
+    expensiveProduct.innerText = "--";
+    stockStatus.innerText = "Empty Cart";
+    return;
+  }
+
+  let cheapPrice = cart.reduce(
+    (min, product) => min.price < product.price ? min : product,
+    cart[0]
+  );
+
+  let maxPrice = cart.reduce(
+    (max, product) => max.price > product.price ? max : product,
+    cart[0]
+  );
+
+  cheapestPrice.innerText = `₹${cheapPrice.price}`;
+  cheapestProduct.innerText = cheapPrice.name;
+
+  expensivePrice.innerText = `₹${maxPrice.price}`;
+  expensiveProduct.innerText = maxPrice.name;
+
+  stockStatus.innerText = cart.length;
+}
+
 checkoutBtn.addEventListener("click", (event) => {
   generateInvoice(totalPrice, cart);
 });
@@ -152,6 +186,7 @@ productsContainer.addEventListener("click", (event) => {
   addProduct(cart, clickedId, 1);
   displayCart(cart);
   totalPrice(cart);
+  productAnalytics(cart)
 });
 
 cartContainer.addEventListener("click", (event) => {
@@ -162,8 +197,11 @@ cartContainer.addEventListener("click", (event) => {
     removeProduct(cart, clickedId);
     displayCart(cart);
     totalPrice(cart);
+    productAnalytics(cart)
   }
 });
+
+
 
 displayCart(cart);
 console.log(cart);
