@@ -176,6 +176,33 @@ function productAnalytics(cart) {
   stockStatus.innerText = cart.length;
 }
 
+
+const topProducts = document.getElementById("top-products");
+
+function displayTopProducts(products) {
+  const topThree = products
+    .toSorted((a, b) => b.price - a.price)
+    .slice(0, 3);
+
+  topProducts.innerHTML = topThree.map((product, index) => `
+    <div class="border rounded-xl p-5">
+      <p class="text-sm text-gray-500">Rank #${index + 1}</p>
+
+      <h3 class="text-lg font-bold mt-2">${product.name}</h3>
+
+      <p class="text-blue-600 font-semibold mt-2">
+        ₹${product.price}
+      </p>
+
+      <p class="text-sm text-gray-500 mt-1">
+        Stock: ${product.stock}
+      </p>
+    </div>
+  `).join("");
+}
+
+displayTopProducts(products)
+
 checkoutBtn.addEventListener("click", (event) => {
   generateInvoice(totalPrice, cart);
 });
